@@ -93,6 +93,11 @@ describe("set", () => {
       expect(result).toBeInstanceOf(TZDate);
       assertType<assertType.Equal<TZDate, typeof result>>(true);
     });
+
+    it("preserves the context date type for an invalid date", () => {
+      const result = set(new Date(""), { year: 2019 }, { in: tz("Asia/Tokyo") });
+      expect(result).toBeInstanceOf(TZDate);
+    });
   });
 
   describe("value overflow", () => {
