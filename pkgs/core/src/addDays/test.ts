@@ -32,6 +32,11 @@ describe("addDays", () => {
     expect(result instanceof Date && isNaN(result.getTime())).toBe(true);
   });
 
+  it("preserves the date extension when the amount is NaN", () => {
+    const result = addDays(new UTCDate(2014, 8 /* Sep */, 1), NaN);
+    expect(result).toBeInstanceOf(UTCDate);
+  });
+
   it("resolves the date type by default", () => {
     const result = addDays(Date.now(), 5);
     expect(result).toBeInstanceOf(Date);
