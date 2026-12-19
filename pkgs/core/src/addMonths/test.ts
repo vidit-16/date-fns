@@ -49,6 +49,12 @@ describe("addMonths", () => {
     expect(result instanceof Date && isNaN(result.getTime())).toBe(true);
   });
 
+  it("preserves the date type when the amount is NaN", () => {
+    const result = addMonths(new UTCDate(2014, 8 /* Sep */, 1), NaN);
+    expect(result).toBeInstanceOf(UTCDate);
+    expect(result.getTime()).toBeNaN();
+  });
+
   const dstTransitions = getDstTransitions(2017);
   const dstOnly = dstTransitions.start && dstTransitions.end ? it : it.skip;
   const tzName =
