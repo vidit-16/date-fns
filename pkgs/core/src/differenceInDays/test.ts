@@ -54,6 +54,14 @@ describe("differenceInDays", () => {
       expect(result).toBe(1);
     });
 
+    it("counts a full day in reverse order", () => {
+      const result = differenceInDays(
+        new Date(2014, 8 /* Sep */, 5, 0, 0),
+        new Date(2014, 8 /* Sep */, 6, 0, 0),
+      );
+      expect(result).toBe(-1);
+    });
+
     it("the given dates are the same", () => {
       const result = differenceInDays(
         new Date(2014, 8 /* Sep */, 5, 0, 0),
