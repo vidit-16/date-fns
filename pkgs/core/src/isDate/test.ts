@@ -45,6 +45,13 @@ describe("isDate", () => {
         }));
     } else {
       it.skip("returns true for a date passed from another iframe", () => {});
+
+      it("returns true for a date from another realm", async () => {
+        const { runInNewContext } = await import("node:vm");
+        const date: unknown = runInNewContext("new Date(2024, 0, 1)");
+        expect(date instanceof Date).toBe(false);
+        expect(isDate(date)).toBe(true);
+      });
     }
 
     function execScript(scriptText: string) {
