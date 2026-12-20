@@ -21,6 +21,15 @@ describe("closestIndexTo", () => {
     expect(result).toBe(1);
   });
 
+  it("returns the first index when distances tie", () => {
+    const date = new Date(2014, 6 /* Jul */, 2, 12);
+    const result = closestIndexTo(date, [
+      new Date(2014, 6 /* Jul */, 2, 13),
+      new Date(2014, 6 /* Jul */, 2, 11),
+    ]);
+    expect(result).toBe(0);
+  });
+
   it("accepts timestamps", () => {
     const date = new Date(2014, 6 /* Jul */, 2).getTime();
     const result = closestIndexTo(date, [
