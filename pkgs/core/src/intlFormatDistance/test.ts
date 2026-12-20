@@ -624,6 +624,15 @@ describe("intlFormatDistance", () => {
           expect(result).toBe("53 weeks ago");
         });
       });
+
+      it("formats the distance in months when requested", () => {
+        const result = intlFormatDistance(
+          new Date(1987, 6, 4, 10, 30, 0),
+          new Date(1986, 3, 4, 10, 30, 0),
+          { unit: "month", locale: "en-US" },
+        );
+        expect(result).toBe("in 15 months");
+      });
     });
 
     describe("numeric option", () => {
