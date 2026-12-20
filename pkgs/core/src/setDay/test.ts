@@ -17,6 +17,13 @@ describe("setDay", () => {
     expect(result).toEqual(new Date(2014, 8 /* Sep */, 7));
   });
 
+  it("sets Saturday in a week that starts on Monday", () => {
+    const result = setDay(new Date(2014, 8 /* Sep */, 1), 6, {
+      weekStartsOn: 1,
+    });
+    expect(result).toEqual(new Date(2014, 8 /* Sep */, 6));
+  });
+
   it("allows to specify which day is the first day of the week in locale", () => {
     const result = setDay(new Date(2014, 8 /* Sep */, 1), 0, {
       locale: {
