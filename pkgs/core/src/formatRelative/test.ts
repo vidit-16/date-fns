@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { formatRelative } from "./index.ts";
 import { TZDate, tz } from "@date-fns/tz";
+import { ru } from "../locale/ru/index.ts";
 
 describe("formatRelative", () => {
   const baseDate = new Date(1986, 3 /* Apr */, 4, 10, 32, 0, 900);
@@ -55,6 +56,14 @@ describe("formatRelative", () => {
       baseDate,
     );
     expect(result).toBe("Sunday at 12:00 PM");
+  });
+
+  it("uses weekStartsOn over the locale default", () => {
+    const result = formatRelative(new Date(1986, 3 /* Apr */, 6, 12), baseDate, {
+      locale: ru,
+      weekStartsOn: 6,
+    });
+    expect(result).toBe("в следующее воскресенье в 12:00");
   });
 
   it("after the next week", () => {
