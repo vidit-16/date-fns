@@ -1,4 +1,4 @@
-import { tz } from "@date-fns/tz";
+import { TZDate, tz } from "@date-fns/tz";
 import { describe, expect, it } from "vitest";
 import type { ContextOptions, DateArg } from "../types.ts";
 import { getWeekYear } from "./index.ts";
@@ -47,6 +47,16 @@ describe("getWeekYear", () => {
       },
     });
     expect(result).toBe(2004);
+  });
+
+  it("uses the date's time zone at the week-year boundary", () => {
+    const options = { weekStartsOn: 1, firstWeekContainsDate: 4 } as const;
+    for (const timeZone of ["Asia/Singapore", "America/New_York"]) {
+      const start = new TZDate(2021, 0 /* Jan */, 4, timeZone);
+      const before = new TZDate(start.getTime() - 1, timeZone);
+      expect(getWeekYear(before, options)).toBe(2020);
+      expect(getWeekYear(start, options)).toBe(2021);
+    }
   });
 
   describe("context", () => {
