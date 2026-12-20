@@ -256,6 +256,13 @@ describe("roundToNearestMinutes", () => {
     expect(date).toEqual(makeDate(10, 10));
   });
 
+  it("returns `Invalid Date` when nearestTo is below 1", () => {
+    const result = roundToNearestMinutes(makeDate(15, 10), {
+      nearestTo: 0.5 as RoundToNearestMinutesOptions["nearestTo"],
+    });
+    expect(result instanceof Date && isNaN(result.getTime())).toBe(true);
+  });
+
   it("returns `Invalid Date` if the given date is invalid", () => {
     const result = roundToNearestMinutes(new Date(NaN));
     expect(result instanceof Date && isNaN(result.getTime())).toBe(true);
