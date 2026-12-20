@@ -121,6 +121,15 @@ describe("differenceInCalendarISOWeeks", () => {
   });
 
   describe("context", () => {
+    it("returns positive zero within the same ISO week in New York", () => {
+      const result = differenceInCalendarISOWeeks(
+        "2024-08-21T12:00:00Z",
+        "2024-08-19T12:00:00Z",
+        { in: tz("America/New_York") },
+      );
+      expect(result).toBe(0);
+    });
+
     it("allows to specify the context", () => {
       expect(
         differenceInCalendarISOWeeks(
