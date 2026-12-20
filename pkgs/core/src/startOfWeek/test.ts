@@ -27,6 +27,12 @@ describe("startOfWeek", () => {
     expect(result).toEqual(new Date(2014, 8 /* Sep */, 1));
   });
 
+  it("uses Sunday when the locale has no options", () => {
+    const date = new Date(2014, 8 /* Sep */, 2, 11, 55, 0);
+    const result = startOfWeek(date, { locale: {} });
+    expect(result).toEqual(new Date(2014, 7 /* Aug */, 31));
+  });
+
   it("`options.weekStartsOn` overwrites the first day of the week specified in locale", () => {
     const date = new Date(2014, 8 /* Sep */, 2, 11, 55, 0);
     const result = startOfWeek(date, {
