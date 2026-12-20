@@ -633,6 +633,15 @@ describe("intlFormatDistance", () => {
         );
         expect(result).toBe("in 15 months");
       });
+
+      it("formats the distance in years when requested", () => {
+        const result = intlFormatDistance(
+          new Date(1988, 3, 4, 10, 30, 0),
+          new Date(1986, 3, 4, 10, 30, 0),
+          { unit: "year", locale: "en-US" },
+        );
+        expect(result).toBe("in 2 years");
+      });
     });
 
     describe("numeric option", () => {
