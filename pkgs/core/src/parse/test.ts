@@ -2496,6 +2496,13 @@ describe("parse", () => {
   });
 
   describe("context", () => {
+    it("preserves the context date type on parse failure", () => {
+      const result = parse("2024-02-30", "yyyy-MM-dd", referenceDate, {
+        in: tz("Asia/Tokyo"),
+      });
+      expect(result).toBeInstanceOf(TZDate);
+    });
+
     it("allows to specify the context", () => {
       expect(
         parse(
