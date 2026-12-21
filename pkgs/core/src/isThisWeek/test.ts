@@ -1,4 +1,4 @@
-import { tz } from "@date-fns/tz";
+import { TZDate, tz } from "@date-fns/tz";
 import { UTCDate } from "@date-fns/utc";
 import { describe, expect, it } from "vitest";
 import { fakeDate } from "../_lib/test/index.ts";
@@ -32,6 +32,13 @@ describe("isThisWeek", { concurrent: false }, () => {
     expect(isThisWeek(new UTCDate(+new Date(2014, 8 /* Sep */, 21)))).toBe(
       true,
     );
+  });
+
+  it("uses the date's time zone to determine the current week", () => {
+    fakeNow(new Date("2024-08-18T05:00:00Z"));
+    const timestamp = Date.parse("2024-08-18T01:00:00Z");
+    expect(isThisWeek(new TZDate(timestamp, "Asia/Singapore"))).toBe(true);
+    expect(isThisWeek(new TZDate(timestamp, "America/New_York"))).toBe(false);
   });
 
   describe("context", () => {
