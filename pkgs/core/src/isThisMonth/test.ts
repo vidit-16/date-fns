@@ -44,6 +44,16 @@ describe("isThisMonth", { concurrent: false }, () => {
       ).toBe(false);
     });
 
+    it("uses the business-day context for the current date", () => {
+      fakeNow(new Date("2014-09-01T03:00:00Z"));
+      expect(
+        isThisMonth("2014-08-31T12:00:00Z", {
+          // Business days start at 06:00 UTC.
+          in: (value) => new UTCDate(+new Date(value) - 6 * 60 * 60 * 1000),
+        }),
+      ).toBe(true);
+    });
+
     it("doesn't enforce argument and context to be of the same type", () => {
       function _test<DateType extends Date, ResultDate extends Date = DateType>(
         arg: DateArg<DateType>,
