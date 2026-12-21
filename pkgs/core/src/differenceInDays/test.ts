@@ -38,6 +38,14 @@ describe("differenceInDays", () => {
       expect(result).toBe(0);
     });
 
+    it("does not count a day one minute short", () => {
+      const result = differenceInDays(
+        new Date(2014, 8 /* Sep */, 5, 12, 29),
+        new Date(2014, 8 /* Sep */, 4, 12, 30),
+      );
+      expect(result).toBe(0);
+    });
+
     it("the same for the swapped dates", () => {
       const result = differenceInDays(
         new Date(2014, 8 /* Sep */, 4, 23, 59),
