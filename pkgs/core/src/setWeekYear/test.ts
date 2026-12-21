@@ -76,6 +76,14 @@ describe("setWeekYear", () => {
     expect(result).toEqual(new Date(2005, 0 /* Jan */, 1));
   });
 
+  it("uses `firstWeekContainsDate` without a locale", () => {
+    const result = setWeekYear(new Date(2010, 0 /* Jan */, 4), 2005, {
+      weekStartsOn: 1,
+      firstWeekContainsDate: 4,
+    });
+    expect(result).toEqual(new Date(2005, 0 /* Jan */, 3));
+  });
+
   it("resolves the date type by default", () => {
     const result = setWeekYear(Date.now(), 2020);
     expect(result).toBeInstanceOf(Date);
