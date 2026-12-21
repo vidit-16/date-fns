@@ -200,6 +200,11 @@ describe("parse", () => {
       expect(result).toEqual(new Date(2017, 11 /* Dec */, 31));
     });
 
+    it("rejects YYYY without opting in", () => {
+      const block = () => parse("2018", "YYYY", referenceDate);
+      expect(block).toThrow(RangeError);
+    });
+
     it("specified amount of digits", () => {
       const result = parse("000001", "YYYYYY", referenceDate);
       const expectedResult = new Date(0);
