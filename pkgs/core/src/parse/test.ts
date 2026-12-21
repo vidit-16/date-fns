@@ -216,6 +216,14 @@ describe("parse", () => {
       expect(result).toEqual(new Date(2018, 0 /* Jan */, 1));
     });
 
+    it("uses `firstWeekContainsDate` without a locale", () => {
+      const result = parse("2021", "Y", referenceDate, {
+        weekStartsOn: 1 /* Mon */,
+        firstWeekContainsDate: 4,
+      });
+      expect(result).toEqual(new Date(2021, 0 /* Jan */, 4));
+    });
+
     describe("validation", () => {
       const tokensToValidate: Array<
         [string, string, { useAdditionalDayOfYearTokens: boolean }?]
