@@ -57,6 +57,14 @@ describe("setYear", () => {
       ).toBe("2016-04-10T15:00:00.000+08:00");
     });
 
+    it("preserves the context date type for invalid dates", () => {
+      const result = setYear("2024-13-01T00:00:00Z", 2010, {
+        in: tz("Asia/Tokyo"),
+      });
+      expect(result).toBeInstanceOf(TZDate);
+      expect(result.getTime()).toBeNaN();
+    });
+
     it("resolves the context date type", () => {
       const result = setYear("2014-09-01T00:00:00Z", 2010, {
         in: tz("Asia/Tokyo"),
