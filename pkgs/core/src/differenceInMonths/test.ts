@@ -93,6 +93,14 @@ describe("differenceInMonths", () => {
       expect(result).toBe(0);
     });
 
+    it("returns 0 from leap day back to the previous day", () => {
+      const result = differenceInMonths(
+        new Date(2024, 1 /* Feb */, 28),
+        new Date(2024, 1 /* Feb */, 29),
+      );
+      expect(result).toBe(0);
+    });
+
     it("the days of months of the given dates are the same", () => {
       const result = differenceInMonths(
         new Date(2014, 8 /* Sep */, 6),
