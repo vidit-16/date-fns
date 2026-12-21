@@ -66,6 +66,13 @@ describe("formatRelative", () => {
     expect(result).toBe("в следующее воскресенье в 12:00");
   });
 
+  it("uses the locale's week start by default", () => {
+    const result = formatRelative(new Date(1986, 3 /* Apr */, 6, 12), baseDate, {
+      locale: ru,
+    });
+    expect(result).toBe("в воскресенье в 12:00");
+  });
+
   it("after the next week", () => {
     const result = formatRelative(
       new Date(1986, 3 /* Apr */, 11, 16, 50),
