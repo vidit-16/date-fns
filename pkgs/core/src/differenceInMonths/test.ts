@@ -77,6 +77,14 @@ describe("differenceInMonths", () => {
       expect(result).toBe(-1);
     });
 
+    it("returns 0 from April 29 to May 28", () => {
+      const result = differenceInMonths(
+        new Date(2021, 4 /* May */, 28),
+        new Date(2021, 3 /* Apr */, 29),
+      );
+      expect(result).toBe(0);
+    });
+
     it("the difference is less than a month, but the given dates are in different calendar months", () => {
       const result = differenceInMonths(
         new Date(2014, 7 /* Aug */, 1),
