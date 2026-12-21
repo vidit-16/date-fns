@@ -37,6 +37,12 @@ describe("getWeekYear", () => {
     expect(result).toBe(2004);
   });
 
+  it("uses the default first week when the locale has no options", () => {
+    const date = new Date(2004, 11 /* Dec */, 26);
+    const result = getWeekYear(date, { locale: {} });
+    expect(result).toBe(2005);
+  });
+
   it("`options.weekStartsOn` overwrites the first day of the week specified in locale", () => {
     const date = new Date(2004, 11 /* Dec */, 26);
     const result = getWeekYear(date, {
