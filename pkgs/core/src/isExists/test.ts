@@ -11,4 +11,9 @@ describe("isValid", () => {
     const result = isExists(2018, 1 /* Feb */, 31);
     expect(result).toBe(false);
   });
+
+  it("returns false for a fractional year", () => {
+    const result = isExists(2018.5, 0, 31);
+    expect(result).toBe(false);
+  });
 });
