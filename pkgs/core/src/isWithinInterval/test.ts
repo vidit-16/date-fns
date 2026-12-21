@@ -44,6 +44,14 @@ describe("isWithinInterval", () => {
     expect(result).toBe(false);
   });
 
+  it("returns false if the given date is after the interval end", () => {
+    const result = isWithinInterval(new Date(2014, 0 /* Jan */, 10), {
+      start: new Date(2014, 0 /* Jan */, 1),
+      end: new Date(2014, 0 /* Jan */, 7),
+    });
+    expect(result).toBe(false);
+  });
+
   it("accepts a timestamp", () => {
     const result = isWithinInterval(new Date(2014, 9 /* Oct */, 31).getTime(), {
       start: new Date(2014, 8 /* Sep */, 1).getTime(),
