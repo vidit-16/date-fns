@@ -154,6 +154,17 @@ describe("addMonths", () => {
     },
   );
 
+  it("preserves both occurrences of a repeated DST hour when adding zero months", () => {
+    for (const offset of ["-04:00", "-05:00"]) {
+      const date = new TZDate(
+        `2024-11-03T01:30:00${offset}`,
+        "America/New_York",
+      );
+      const result = addMonths(date, 0);
+      expect(result.getTime()).toBe(date.getTime());
+    }
+  });
+
   it("resolves the date type by default", () => {
     const result = addMonths(Date.now(), 5);
     expect(result).toBeInstanceOf(Date);
