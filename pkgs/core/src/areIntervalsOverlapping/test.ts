@@ -125,6 +125,15 @@ describe("areIntervalsOverlapping", () => {
     });
   });
 
+  it("returns true when the second interval ends at the first interval's start with inclusive comparison", () => {
+    const isOverlapping = areIntervalsOverlapping(
+      { start: initialIntervalStart, end: initialIntervalEnd },
+      { start: new Date(2016, 10, 3), end: initialIntervalStart },
+      { inclusive: true },
+    );
+    expect(isOverlapping).toBe(true);
+  });
+
   it("accepts timestamp", () => {
     const initialIntervalStart = new Date(2016, 10, 10, 13, 0, 0).getTime();
     const initialIntervalEnd = new Date(2016, 11, 3, 15, 0, 0).getTime();
