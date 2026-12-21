@@ -199,6 +199,13 @@ describe("roundToNearestMinutes", () => {
   });
 
   describe("edge cases", () => {
+    it("returns Invalid Date when nearestTo is less than 1", () => {
+      const result = roundToNearestMinutes(makeDate(15, 10), {
+        nearestTo: 0.5 as RoundToNearestMinutesOptions["nearestTo"],
+      });
+      expect(result.getTime()).toBeNaN();
+    });
+
     it("rounds up to the next day", () => {
       expect(roundToNearestMinutes(new Date(2014, 6, 10, 23, 59, 59))).toEqual(
         new Date(2014, 6, 11),
