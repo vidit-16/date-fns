@@ -138,6 +138,15 @@ describe("differenceInCalendarISOWeeks", () => {
       ).toBe(3);
     });
 
+    it("returns positive zero within the same ISO week in New York", () => {
+      const result = differenceInCalendarISOWeeks(
+        "2024-08-23T16:00:00Z",
+        "2024-08-19T16:00:00Z",
+        { in: tz("America/New_York") },
+      );
+      expect(result).toBe(0);
+    });
+
     it("context doesn't enforce argument and context to be of the same type", () => {
       function _test<DateType extends Date, ResultDate extends Date = DateType>(
         arg1: DateArg<DateType>,
