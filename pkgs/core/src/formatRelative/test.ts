@@ -21,6 +21,11 @@ describe("formatRelative", () => {
     expect(result).toBe("03/28/1986");
   });
 
+  it("formats six days ago as last week", () => {
+    const result = formatRelative(new Date(1986, 2 /* Mar */, 29), baseDate);
+    expect(result).toBe("last Saturday at 12:00 AM");
+  });
+
   it("last week", () => {
     const result = formatRelative(new Date(1986, 3 /* Apr */, 1), baseDate);
     expect(result).toBe("last Tuesday at 12:00 AM");
