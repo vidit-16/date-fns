@@ -59,6 +59,15 @@ describe("formatDistance", () => {
         );
         expect(result).toBe("1 minute");
       });
+
+      it("2 minutes", () => {
+        const result = formatDistance(
+          new Date(1986, 3, 4, 10, 32, 0),
+          new Date(1986, 3, 4, 10, 34, 0),
+          { includeSeconds: true },
+        );
+        expect(result).toBe("2 minutes");
+      });
     });
   });
 
