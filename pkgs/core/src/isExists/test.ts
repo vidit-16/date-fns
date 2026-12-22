@@ -16,4 +16,9 @@ describe("isValid", () => {
     const result = isExists(2018.5, 0, 31);
     expect(result).toBe(false);
   });
+
+  it("returns false for a fractional month", () => {
+    const result = isExists(2018, 1.5, 15);
+    expect(result).toBe(false);
+  });
 });
