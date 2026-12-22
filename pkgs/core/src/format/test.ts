@@ -8,6 +8,7 @@ import {
   type MockInstance,
   vi,
 } from "vitest";
+import { enGB } from "../locale/en-GB/index.ts";
 import type { FormatPart } from "../types.ts";
 import { format, formatDate } from "./index.ts";
 
@@ -325,6 +326,15 @@ describe("format", { concurrent: false }, () => {
           firstWeekContainsDate: 4,
         });
         expect(result).toBe("14 14th 14");
+      });
+
+      it("prefers `firstWeekContainsDate` over the locale default", () => {
+        const date = new Date(2021, 0 /* Jan */, 1);
+        const result = format(date, "w", {
+          locale: enGB,
+          firstWeekContainsDate: 1,
+        });
+        expect(result).toBe("1");
       });
     });
 
