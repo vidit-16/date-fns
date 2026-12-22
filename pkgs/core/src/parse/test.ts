@@ -2288,6 +2288,11 @@ describe("parse", () => {
   });
 
   describe("useAdditionalWeekYearTokens and useAdditionalDayOfYearTokens options", () => {
+    it("rejects D without opting in", () => {
+      const block = () => parse("2016 5", "yyyy D", referenceDate);
+      expect(block).toThrow(RangeError);
+    });
+
     it("throws an error if D token is used", () => {
       try {
         parse("2016 5", "yyyy D", referenceDate);
