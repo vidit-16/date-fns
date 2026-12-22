@@ -64,6 +64,14 @@ describe("addDays", () => {
       ).toBe("2024-04-20T00:00:00.000-07:00");
     });
 
+    it("preserves both occurrences of the repeated DST hour when adding zero days", () => {
+      for (const offset of ["-04:00", "-05:00"]) {
+        const date = new Date(`2024-11-03T01:30:00${offset}`);
+        const result = addDays(date, 0, { in: tz("America/New_York") });
+        expect(result.getTime()).toBe(date.getTime());
+      }
+    });
+
     it("resolves the context date type", () => {
       const date = new Date("2014-09-01T00:00:00Z");
       const result = addDays(date, 1, {
