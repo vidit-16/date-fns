@@ -29,6 +29,14 @@ describe("differenceInMonths", () => {
   });
 
   describe("edge cases", () => {
+    it("returns 0 from January 31 to February 27", () => {
+      const result = differenceInMonths(
+        new Date(2021, 1 /* Feb */, 27),
+        new Date(2021, 0 /* Jan */, 31),
+      );
+      expect(result).toBe(0);
+    });
+
     it("it returns diff of 1 month between Feb 28 2021 and Jan 30 2021", () => {
       const result = differenceInMonths(
         new Date(2021, 1 /* Feb */, 28),
