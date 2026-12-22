@@ -42,6 +42,18 @@ describe("areIntervalsOverlapping", () => {
       expect(isOverlapping).toBe(false);
     });
 
+    it("returns false for a later interval even with inclusive comparison", () => {
+      const laterIntervalStart = new Date(2016, 11, 4);
+      const laterIntervalEnd = new Date(2016, 11, 9);
+
+      const isOverlapping = areIntervalsOverlapping(
+        { start: initialIntervalStart, end: initialIntervalEnd },
+        { start: laterIntervalStart, end: laterIntervalEnd },
+        { inclusive: true },
+      );
+      expect(isOverlapping).toBe(false);
+    });
+
     it("returns false for a non overlapping same-day interval", () => {
       const sameDayIntervalStart = new Date(2016, 11, 4, 9, 0, 0);
       const sameDayIntervalEnd = new Date(2016, 11, 4, 18, 0, 0);
