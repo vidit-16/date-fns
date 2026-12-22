@@ -27,6 +27,12 @@ describe("lastDayOfWeek", () => {
     expect(result).toEqual(new Date(2014, 8 /* Sep */, 7));
   });
 
+  it("uses the default week start when the locale has no options", () => {
+    const date = new Date(2014, 8 /* Sep */, 2, 11, 55, 0);
+    const result = lastDayOfWeek(date, { locale: {} });
+    expect(result).toEqual(new Date(2014, 8 /* Sep */, 6));
+  });
+
   it("options.weekStartsOn overwrites the first day of the week specified in locale", () => {
     const date = new Date(2014, 8 /* Sep */, 2, 11, 55, 0);
     const result = lastDayOfWeek(date, {
