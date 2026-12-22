@@ -33,6 +33,13 @@ describe("setDay", () => {
     expect(result).toEqual(new Date(2014, 8 /* Sep */, 7));
   });
 
+  it("uses the default week start when the locale has no options", () => {
+    const result = setDay(new Date(2014, 8 /* Sep */, 1), 0, {
+      locale: {},
+    });
+    expect(result).toEqual(new Date(2014, 7 /* Aug */, 31));
+  });
+
   it("`options.weekStartsOn` overwrites the first day of the week specified in locale", () => {
     const result = setDay(new Date(2014, 8 /* Sep */, 1), 0, {
       weekStartsOn: 1,
