@@ -136,6 +136,12 @@ describe("lightFormat", () => {
     );
   });
 
+  it("reports an invalid time value for an invalid date", () => {
+    expect(() => lightFormat("2024-13-01", "yyyy-MM-dd")).toThrow(
+      /^Invalid time value$/,
+    );
+  });
+
   it("throws RangeError exception if the format string contains an unescaped latin alphabet character", () => {
     expect(lightFormat.bind(null, date, "yyyy-MM-dd-nnnn")).toThrow(RangeError);
   });
