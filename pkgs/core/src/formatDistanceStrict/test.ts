@@ -121,6 +121,15 @@ describe("formatDistanceStrict", () => {
       expect(result).toBe("1 year");
     });
 
+    it("rounds an exact year up to 1 year", () => {
+      const result = formatDistanceStrict(
+        new TZDate(2015, 0, 1, "UTC"),
+        new TZDate(2016, 0, 1, "UTC"),
+        { roundingMethod: "ceil" },
+      );
+      expect(result).toBe("1 year");
+    });
+
     it("n years", () => {
       const result = formatDistanceStrict(
         new Date(1986, 3, 4, 10, 32, 0),
