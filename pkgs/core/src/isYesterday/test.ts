@@ -40,6 +40,16 @@ describe("isYesterday", { concurrent: false }, () => {
       ).toBe(false);
     });
 
+    it("uses the context across a daylight saving transition", () => {
+      fakeNow(new Date("2024-03-11T04:30:00Z"));
+      expect(
+        isYesterday("2024-03-10T16:00:00Z", { in: tz("America/New_York") }),
+      ).toBe(true);
+      expect(
+        isYesterday("2024-03-09T17:00:00Z", { in: tz("America/Panama") }),
+      ).toBe(true);
+    });
+
     it("doesn't enforce argument and context to be of the same type", () => {
       function _test<DateType extends Date, ResultDate extends Date = DateType>(
         arg: DateArg<DateType>,
