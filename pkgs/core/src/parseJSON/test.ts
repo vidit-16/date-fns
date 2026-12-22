@@ -33,6 +33,13 @@ describe("parseJSON", () => {
     expect(parsedDate.toISOString()).toBe(expectedDate.toISOString());
   });
 
+  it("parses an hour-only offset back to UTC", () => {
+    const date = "2021-01-09T13:18:10.873+02";
+    const expectedDate = "2021-01-09T11:18:10.873Z";
+    const parsedDate = parseJSON(date);
+    expect(parsedDate.toISOString()).toBe(expectedDate);
+  });
+
   it("parses a negative offset with minutes back to UTC", () => {
     const date = "2021-01-09T13:18:10.873-03:30";
     const expectedDate = new Date("2021-01-09T16:48:10.873Z");
