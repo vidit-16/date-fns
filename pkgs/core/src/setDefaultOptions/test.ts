@@ -62,6 +62,12 @@ describe("setDefaultOptions", { concurrent: false }, () => {
     });
   });
 
+  it("setting an option to `undefined` removes its key", () => {
+    setDefaultOptions({ weekStartsOn: 1 });
+    setDefaultOptions({ weekStartsOn: undefined });
+    expect(getInternalDefaultOptions()).not.toHaveProperty("weekStartsOn");
+  });
+
   it("does not mutate the argument", () => {
     const argument: DefaultOptions = { weekStartsOn: 1 };
     setDefaultOptions(argument);
