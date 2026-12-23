@@ -210,6 +210,21 @@ describe("eachDayOfInterval", () => {
     ).toEqual(["2023-12-31T00:00:00.000-05:00"]);
   });
 
+  it("returns starts of days after a day that skips midnight due to DST", () => {
+    const result = eachDayOfInterval(
+      {
+        start: "2024-09-07T12:00:00Z",
+        end: "2024-09-09T12:00:00Z",
+      },
+      { in: tz("America/Santiago") },
+    );
+    expect(result.map((date) => date.toISOString())).toEqual([
+      "2024-09-07T00:00:00.000-04:00",
+      "2024-09-08T01:00:00.000-03:00",
+      "2024-09-09T00:00:00.000-03:00",
+    ]);
+  });
+
   it("allows dates to be of different types", () => {
     function _test<DateType1 extends Date, DateType2 extends Date>(
       start: DateType1 | number | string,
