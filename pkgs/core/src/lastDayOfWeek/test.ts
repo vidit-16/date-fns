@@ -2,6 +2,8 @@ import { TZDate, tz } from "@date-fns/tz";
 import { UTCDate } from "@date-fns/utc";
 import { describe, expect, it } from "vitest";
 import { assertType } from "../_lib/test/index.ts";
+import { enUS } from "../locale/en-US/index.ts";
+import { setDefaultOptions } from "../setDefaultOptions/index.ts";
 import { lastDayOfWeek } from "./index.ts";
 
 describe("lastDayOfWeek", () => {
@@ -31,6 +33,20 @@ describe("lastDayOfWeek", () => {
     const date = new Date(2014, 8 /* Sep */, 2, 11, 55, 0);
     const result = lastDayOfWeek(date, { locale: {} });
     expect(result).toEqual(new Date(2014, 8 /* Sep */, 6));
+  });
+
+  it("uses a Sunday week start when the default locale has no options", () => {
+    const locale = { ...enUS };
+    delete locale.options;
+    setDefaultOptions({ locale });
+
+    try {
+      const date = new Date(2014, 8 /* Sep */, 2, 11, 55, 0);
+      const result = lastDayOfWeek(date);
+      expect(result).toEqual(new Date(2014, 8 /* Sep */, 6));
+    } finally {
+      setDefaultOptions({ locale: undefined });
+    }
   });
 
   it("options.weekStartsOn overwrites the first day of the week specified in locale", () => {
