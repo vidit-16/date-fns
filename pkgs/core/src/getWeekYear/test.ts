@@ -1,5 +1,7 @@
 import { TZDate, tz } from "@date-fns/tz";
 import { describe, expect, it } from "vitest";
+import { enUS } from "../locale/en-US/index.ts";
+import { setDefaultOptions } from "../setDefaultOptions/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 import { getWeekYear } from "./index.ts";
 
@@ -41,6 +43,19 @@ describe("getWeekYear", () => {
     const date = new Date(2004, 11 /* Dec */, 26);
     const result = getWeekYear(date, { locale: {} });
     expect(result).toBe(2005);
+  });
+
+  it("uses the default first week when the default locale has no options", () => {
+    const locale = { ...enUS };
+    delete locale.options;
+    setDefaultOptions({ locale });
+
+    try {
+      const result = getWeekYear(new Date(2004, 11 /* Dec */, 26));
+      expect(result).toBe(2005);
+    } finally {
+      setDefaultOptions({ locale: undefined });
+    }
   });
 
   it("`options.weekStartsOn` overwrites the first day of the week specified in locale", () => {
