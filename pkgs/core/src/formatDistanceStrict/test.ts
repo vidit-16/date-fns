@@ -414,6 +414,15 @@ describe("formatDistanceStrict", () => {
       );
       expect(result).toBe("28 days");
     });
+
+    it("counts full calendar days across a DST change", () => {
+      const result = formatDistanceStrict(
+        new TZDate(2024, 2, 9, "America/New_York"),
+        new TZDate(2024, 2, 11, "America/New_York"),
+        { unit: "day", roundingMethod: "floor" },
+      );
+      expect(result).toBe("2 days");
+    });
   });
 
   it("throws `RangeError` if the first date is `Invalid Date`", () => {
