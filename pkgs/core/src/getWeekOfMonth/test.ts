@@ -1,5 +1,7 @@
 import { tz } from "@date-fns/tz";
 import { describe, expect, it } from "vitest";
+import { enUS } from "../locale/en-US/index.ts";
+import { setDefaultOptions } from "../setDefaultOptions/index.ts";
 import type { ContextOptions, DateArg } from "../types.ts";
 import { getWeekOfMonth } from "./index.ts";
 
@@ -46,6 +48,16 @@ describe("getWeekOfMonth", () => {
       },
     });
     expect(result).toBe(6);
+  });
+
+  it("uses Sunday when the default locale has no options", () => {
+    setDefaultOptions({ locale: { ...enUS, options: undefined } });
+    try {
+      const result = getWeekOfMonth(new Date(2017, 9 /* Oct */, 31));
+      expect(result).toBe(5);
+    } finally {
+      setDefaultOptions({ locale: undefined });
+    }
   });
 
   it("options.weekStartsOn overwrites the first day of the week specified in locale", () => {
