@@ -65,6 +65,10 @@ describe("formatISO", () => {
     expect(formatISO.bind(null, new Date(NaN))).toThrow(RangeError);
   });
 
+  it("reports an invalid time value in the error message", () => {
+    expect(formatISO.bind(null, new Date(NaN))).toThrow("Invalid time value");
+  });
+
   describe("context", () => {
     it("allows to specify the context", () => {
       const date = "2024-09-17T10:00:00Z";
