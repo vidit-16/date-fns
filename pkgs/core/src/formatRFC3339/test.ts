@@ -47,6 +47,11 @@ describe("formatRFC3339", () => {
     expect(formatRFC3339.bind(null, new Date(NaN))).toThrow(RangeError);
   });
 
+  it("reports an invalid time value", () => {
+    const date = new Date("2019-13-01T00:00:00Z");
+    expect(formatRFC3339.bind(null, date)).toThrow(/^Invalid time value$/);
+  });
+
   describe("context", () => {
     it("allows to specify the context", () => {
       const date = "2024-09-17T10:00:00Z";
