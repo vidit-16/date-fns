@@ -68,6 +68,12 @@ describe("formatDuration", () => {
     ).toBe("0 years 0 months 1 week 0 days 0 hours 0 minutes 0 seconds");
   });
 
+  it("omits missing units when including zeros", () => {
+    expect(formatDuration({ years: 0, months: 9 }, { zero: true })).toBe(
+      "0 years 9 months",
+    );
+  });
+
   it("allows to customize the delimiter", () => {
     expect(formatDuration({ months: 9, days: 2 }, { delimiter: ", " })).toBe(
       "9 months, 2 days",
