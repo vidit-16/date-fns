@@ -15,6 +15,15 @@ describe("formatDistance", () => {
         expect(result).toBe("less than 5 seconds");
       });
 
+      it("exactly 5 seconds is less than 10 seconds", () => {
+        const result = formatDistance(
+          new Date(1986, 3, 4, 10, 32, 0),
+          new Date(1986, 3, 4, 10, 32, 5),
+          { includeSeconds: true },
+        );
+        expect(result).toBe("less than 10 seconds");
+      });
+
       it("less than 10 seconds", () => {
         const result = formatDistance(
           new Date(1986, 3, 4, 10, 32, 0),
