@@ -48,6 +48,13 @@ describe("getWeekOfMonth", () => {
     expect(result).toBe(6);
   });
 
+  it("uses the default week start when the locale has no options", () => {
+    const result = getWeekOfMonth(new Date(2017, 9 /* Oct */, 31), {
+      locale: {},
+    });
+    expect(result).toBe(5);
+  });
+
   it("options.weekStartsOn overwrites the first day of the week specified in locale", () => {
     const result = getWeekOfMonth(new Date(2017, 10 /* Nov */, 13), {
       weekStartsOn: 1,
