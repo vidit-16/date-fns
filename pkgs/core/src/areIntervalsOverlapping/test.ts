@@ -178,6 +178,14 @@ describe("areIntervalsOverlapping", () => {
     expect(isOverlapping).toBe(true);
   });
 
+  it("normalizes a reversed compared interval that partially overlaps", () => {
+    const isOverlapping = areIntervalsOverlapping(
+      { start: initialIntervalStart, end: initialIntervalEnd },
+      { start: new Date(2016, 10, 14), end: new Date(2016, 10, 5) },
+    );
+    expect(isOverlapping).toBe(true);
+  });
+
   describe("context", () => {
     it("allows to specify the context", () => {
       expect(
