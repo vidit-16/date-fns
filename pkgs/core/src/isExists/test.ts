@@ -21,4 +21,9 @@ describe("isValid", () => {
     const result = isExists(2018, 1.5, 15);
     expect(result).toBe(false);
   });
+
+  it("returns false for a fractional day", () => {
+    const result = isExists(2018, 1, 15.5);
+    expect(result).toBe(false);
+  });
 });
