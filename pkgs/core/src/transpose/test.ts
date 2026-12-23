@@ -1,8 +1,16 @@
 import { TZDate, tz } from "@date-fns/tz";
+import { UTCDate } from "@date-fns/utc";
 import { describe, expect, it } from "vitest";
 import { transpose } from "./index.ts";
 
 describe("transpose", () => {
+  it("transposes to a date constructor", () => {
+    const date = new Date(2022, 6, 10, 12, 34, 56, 789);
+    const result = transpose(date, UTCDate);
+    expect(result instanceof UTCDate).toBe(true);
+    expect(result.getTime()).toBe(Date.UTC(2022, 6, 10, 12, 34, 56, 789));
+  });
+
   it("allows to use context function", () => {
     const date = new Date(2022, 6, 10, 12, 34, 56, 789);
     const result = transpose(date, tz("Asia/Singapore"));
