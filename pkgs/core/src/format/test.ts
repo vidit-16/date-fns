@@ -190,6 +190,14 @@ describe("format", { concurrent: false }, () => {
         expect(result).toBe("2016");
       });
 
+      it("respects `firstWeekContainsDate` passed alone in options", () => {
+        const result = format(new Date(2016, 0 /* Jan */, 1), "YYYY", {
+          firstWeekContainsDate: 4,
+          useAdditionalWeekYearTokens: true,
+        });
+        expect(result).toBe("2015");
+      });
+
       it("1 BC formats as 1", () => {
         const date = new Date(0);
         date.setFullYear(0, 6 /* Jul */, 2);
