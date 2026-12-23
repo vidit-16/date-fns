@@ -138,6 +138,14 @@ describe("differenceInMonths", () => {
       const resultIsNegative = isNegativeZero(result);
       expect(resultIsNegative).toBe(false);
     });
+
+    it("does not count an unfinished month ending on the last day of a month", () => {
+      const result = differenceInMonths(
+        new Date(2021, 2 /* Mar */, 31, 10, 0),
+        new Date(2021, 0 /* Jan */, 31, 12, 0),
+      );
+      expect(result).toBe(1);
+    });
   });
 
   it("returns NaN if the first date is `Invalid Date`", () => {
