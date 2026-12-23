@@ -139,4 +139,10 @@ describe("lightFormat", () => {
   it("throws RangeError exception if the format string contains an unescaped latin alphabet character", () => {
     expect(lightFormat.bind(null, date, "yyyy-MM-dd-nnnn")).toThrow(RangeError);
   });
+
+  it("explains which unescaped latin character is invalid", () => {
+    expect(lightFormat.bind(null, date, "yyyy-MM-dd-nnnn")).toThrow(
+      "Format string contains an unescaped latin alphabet character `n`",
+    );
+  });
 });
